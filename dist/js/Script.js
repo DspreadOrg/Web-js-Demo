@@ -502,6 +502,17 @@ QPOSServiceListenerImpl.prototype.reOpen = function(){
     alert("pls connect usb again!");
 }
 
+QPOSServiceListenerImpl.prototype.onReturnUpdateKeyByTR_31Result = function(result){
+    infoData.innerHTML = "";
+    console.log("onReturnUpdateKeyByTR_31Result:"+result);
+    if(result){
+        infoData.innerText = "onReturnUpdateKeyByTR_31Result:success";
+    }else{
+        infoData.innerText = "onReturnUpdateKeyByTR_31Result:fail";
+    }
+
+}
+
 function getProgress(progress){
     modal.style.display = "block"; // 加载完成后隐藏模态框  
     if(progress == "100"){
@@ -701,6 +712,7 @@ function startTrade(){
 function getQPosInfo(){
     if(Connected){
         mService.getQPosInfo();
+        // mService.updateKeyByTR_31(0, "B0104B1TX00E0100KS18FFFF9876543210E00008B0203DC9772B94F5C110A7858780F6BB3C8ED1BBB5E231EB89D0E82F78FB1DA7");
     }else{
         DiscoverDevice();
         UpdateUI();
